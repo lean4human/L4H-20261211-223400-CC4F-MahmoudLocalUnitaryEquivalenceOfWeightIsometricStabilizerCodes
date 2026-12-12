@@ -1,0 +1,111 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Do there exist two stabilizer codes on the same number $n\\ge 1$ of qubits whose additive label codes $C$ and $D$ admit a Hamming-weight-preserving additive bijection $f\\colon C\\to D$",
+      "id": "common-positive-qubit-length",
+      "lean_fragment": "  ∃ (n : ℕ) (C D : AddSubgroup (Fin n → Label)) (negativeC : C → Bool) (negativeD : D → Bool),\n    0 < n ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Use the Pauli label alphabet $A=\\mathbb F_2^2$. The additive codes $C,D\\le A^n$ are self-orthogonal for\n$$\n\\langle u,v\\rangle=\\sum_{i=1}^{n}(a_i b_i'-a_i' b_i),\\qquad u_i=(a_i,b_i),\\quad v_i=(a_i',b_i').\n$$",
+      "id": "symplectic-self-orthogonality",
+      "lean_fragment": "    (∀ c₁ c₂ : C, symplectic (c₁ : Fin n → Label) (c₂ : Fin n → Label) = 0) ∧\n    (∀ d₁ d₂ : D, symplectic (d₁ : Fin n → Label) (d₂ : Fin n → Label) = 0) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a label $(a,b)$ use $P(a,b)=\\mathrm{i}^{ab}X^a Z^b$ with the standard single-qubit Pauli matrices $X$ and $Z$. A stabilizer above $C$ consists of the signed tensor Pauli words $\\varepsilon_C(c)\\bigotimes_i P(c_i)$ for $c\\in C$, with $\\varepsilon_C(c)\\in\\{1,-1\\}$. Choose the signs so that the joint positive-one eigenspace is nonzero. Make the same choice for $D$.",
+      "id": "signed-pauli-and-fixed-spaces",
+      "lean_fragment": "    (∃ ψ ∈ fixedSpace C negativeC, ψ ≠ 0) ∧\n    (∃ ψ ∈ fixedSpace D negativeD, ψ ≠ 0) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Hamming weight is $\\operatorname{wt}(u)=\\#\\{i:u_i\\ne 0\\}$. Weight preservation means $\\operatorname{wt}(f(u))=\\operatorname{wt}(u)$ for every $u\\in C$.",
+      "id": "pointwise-hamming-isometry",
+      "lean_fragment": "    (∃ f : C ≃+ D, ∀ c : C, weight (f c : Fin n → Label) = weight (c : Fin n → Label)) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Local-unitary equivalence means that some $U_1\\otimes\\cdots\\otimes U_n$ with each $U_i\\in\\mathrm U(2)$, composed with a qubit permutation, maps one whole joint eigenspace onto the other.",
+      "id": "whole-codespace-local-unitary-equivalence",
+      "lean_fragment": "  let locallyUnitary := fun {n : ℕ} (Q R : Set ((Fin n → Fin 2) → ℂ)) =>\n    ∃ (U : Fin n → Matrix.unitaryGroup (Fin 2) ℂ) (σ : Equiv.Perm (Fin n)),\n      let P : Matrix (Fin n → Fin 2) (Fin n → Fin 2) ℂ :=\n        Matrix.of fun x y => if y = x ∘ σ then 1 else 0\n      let V := tensor fun i => (U i : Matrix (Fin 2) (Fin 2) ℂ)\n      Set.image (fun ψ => Matrix.mulVec (V * P) ψ) Q = R",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A monomial map has the form $u\\mapsto(\\tau_i(u_{\\pi^{-1}(i)}))_{i=1}^n$ with $\\pi\\in S_n$ and each $\\tau_i\\in\\operatorname{Sp}(2,2)=\\operatorname{GL}(2,2)$. This is the label action of local Cliffords with permutations.",
+      "id": "no-monomial-map-onto-destination",
+      "lean_fragment": "  let monomiallyEquivalent := fun {n : ℕ} (C D : AddSubgroup (Fin n → Label)) =>\n    ∃ (π : Equiv.Perm (Fin n)) (τ : Fin n → (Label ≃+ Label)),\n      Set.image (fun (u : Fin n → Label) i => τ i (u (π.symm i)))\n        (C : Set (Fin n → Label)) = (D : Set (Fin n → Label))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The universal alternative asserts that whenever a weight-isometric pair of stabilizer codes has locally unitarily equivalent codespaces up to permutation, some monomial map sends $C$ onto $D$. The monomial map can be chosen independently of the weight-preserving bijection in the hypothesis.",
+      "id": "existential-direction-and-universal-alternative",
+      "lean_fragment": "    (∃ f : C ≃+ D, ∀ c : C, weight (f c : Fin n → Label) = weight (c : Fin n → Label)) ∧\n    locallyUnitary (fixedSpace C negativeC) (fixedSpace D negativeD) ∧\n    ¬ monomiallyEquivalent C D",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-14cabffadf06d27d4a7dcdbc7ce6f8de7829875f",
+  "reading": {
+    "en": {
+      "contribution": "The statement quantifies binary additive self-orthogonal labels, consistent stabilizer signs, a weight-preserving bijection and equivalence of the two full code spaces. The absence of any monomial witness fixes the existential direction of the question.",
+      "credit": "Ali Assem Mahmoud states the general question in his first preprint version. He credits T. Pllaha with prior work connecting symplectic extension and local equivalence. The Trureturing result linked to the companion problem treats the two specified instances.",
+      "motivation": "Mahmoud asks whether two binary stabilizer codes can have weight-isometric labels and equivalent code spaces under local unitaries and qubit permutations while belonging to different monomial equivalence classes.",
+      "statement": "Do there exist two stabilizer codes on the same number $n\\ge 1$ of qubits whose additive label codes $C$ and $D$ admit a Hamming-weight-preserving additive bijection $f\\colon C\\to D$, whose codespaces are equivalent under a product of single-qubit unitaries composed with a qubit permutation, and whose label codes are inequivalent under all monomial maps?\n\nThe universal alternative asserts that whenever a weight-isometric pair of stabilizer codes has locally unitarily equivalent codespaces up to permutation, some monomial map sends $C$ onto $D$. The monomial map can be chosen independently of the weight-preserving bijection in the hypothesis.",
+      "title": "Can weight-isometric stabilizer codes be locally unitarily equivalent and locally Clifford inequivalent?"
+    },
+    "zh": {
+      "contribution": "形式化量化二元加性自正交标签码与相容的稳定子符号，要求逐字保重量双射和整个码空间的局域酉加置换等价，并排除把一个标签码映满另一个的每种单项映射。",
+      "credit": "Ali Assem Mahmoud 在预印本第一版中给出一般问句，并引用 T. Pllaha 对辛等距扩张与局域等价的联系。Trureturing 的相关结果回答同一问题编号下的两对指定实例。",
+      "motivation": "Mahmoud 考察两个二元稳定子码能否同时满足标签码重量等距与码空间局域酉加置换等价，并分属不同的单项等价类。",
+      "statement": "是否存在同为 $n\\ge 1$ 个量子比特的两个稳定子码，使其加性标签码 $C$ 和 $D$ 之间存在保持汉明重量的加性双射 $f\\colon C\\to D$，其码空间可由单量子比特酉算符的张量积复合量子比特置换相互映射，且任一单项映射都不能将 $C$ 映到 $D$？\n\n原文给出的另一种可能是，任取一对重量等距的稳定子码，若其码空间在允许置换的局域酉作用下等价，就必有某个单项映射将 $C$ 映到 $D$。单项映射可独立于假设中的保重量双射选取。",
+      "title": "重量等距的稳定子码能否局域酉等价且局域 Clifford 不等价？"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-223400-CC4F-MahmoudLocalUnitaryEquivalenceOfWeightIsometricStabilizerCodes",
+  "review_scope": {
+    "boundary_cases": "At length zero the unique label code is monomially equivalent to itself. The positive lengths in the frozen question allow zero label subgroups and coordinates that are identically zero. The eigenspaces for the admitted signs contain nonzero vectors.",
+    "correspondence": {
+      "conclusion": "A witness to the existential requires that every monomial map have an image of the source code different from the destination code.",
+      "correspondence": "The three final conjuncts express the pointwise weight isometry, the image equality for the two code spaces and the absence of a monomial image equality. The monomial witness in the universal alternative may be chosen independently of the weight-preserving bijection.",
+      "definitions": "Sections Two dot One and Two dot Two supply stabilizer labels, the symplectic form, the Hamming weight and the monomial action. Definition Two dot Three gives the weight-preservation condition.",
+      "hypotheses": "Both codes have the same positive qubit length, are internally self-orthogonal and use sign choices with nonzero joint eigenspaces. They are related by a weight-preserving additive bijection and a product unitary with permutation.",
+      "reviewer": "site-review-JzEczh_DZ5oDx-rgFsVujPkgvVm8HHhRgyKRdZS6Eq8",
+      "scope": "The general part of Question Five dot Four quantifies positive qubit lengths and admissible stabilizer dimensions. The two full-support pairs in the preceding sentence and the full-support codespace failure question on page twelve have their own scope.",
+      "source_statement": "Page eleven of the first version asks for existence of a weight-isometric pair that is locally unitarily equivalent and locally Clifford inequivalent, with permutations included by the surrounding definitions."
+    },
+    "dependencies": "The frozen proposition defines its pairing, weight, Pauli tensor actions, sign choices and both equivalence predicates using Mathlib. Its local Clifford interpretation uses the monomial correspondence on page six and the realizability of sign changes by Pauli conjugation.",
+    "domains": "Finite binary additive label codes and complex qubit states indexed by computational basis words. The two classes of equivalence quantify their own coordinate permutations.",
+    "nonvacuity": "An existential witness would supply two nonzero whole code spaces and an actual pointwise weight isometry between their label codes.",
+    "preparer": "site-publication-14cabffadf06d27d4a7dcdbc7ce6f8de7829875f",
+    "reviewer": "site-review-JzEczh_DZ5oDx-rgFsVujPkgvVm8HHhRgyKRdZS6Eq8",
+    "source_sha256": "8770b243af3d355defc56892c3ba0fc31b1dde9459127af551c09d4d72395d05",
+    "target_digest": "bc3d0b979591c2b9d547ae40608e69397ad8852ec138cb319f4f0b7ca9b3a647"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Ali Assem Mahmoud"
+    ],
+    "locator": "Page eleven, Question Five dot Four, the general question after the two specified pairs. The code and equivalence conventions are on pages five and six, and the qubit scope is stated at the start of Section Five on page nine.",
+    "path": "README.md",
+    "prior_credit": "Ali Assem Mahmoud posed the weight-isometric question. He credits T. Pllaha with connecting symplectic extension to the local-unitary versus local-Clifford problem and cites the work of Z. Ji, J. Chen, Z. Wei and M. Ying, and of M. Van den Nest, J. Dehaene and B. De Moor, for the stabilizer-state setting.",
+    "revision": "14cabffadf06d27d4a7dcdbc7ce6f8de7829875f",
+    "sha256": "8770b243af3d355defc56892c3ba0fc31b1dde9459127af551c09d4d72395d05"
+  },
+  "source_digest": "8770b243af3d355defc56892c3ba0fc31b1dde9459127af551c09d4d72395d05",
+  "sources": {
+    "README.md": {
+      "sha256": "8770b243af3d355defc56892c3ba0fc31b1dde9459127af551c09d4d72395d05"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  let Label := ZMod 2 × ZMod 2\n  let weight := fun {n : ℕ} (word : Fin n → Label) =>\n    (Finset.univ.filter fun i => word i ≠ 0).card\n  let symplectic := fun {n : ℕ} (u v : Fin n → Label) =>\n    Finset.sum Finset.univ fun i => (u i).1 * (v i).2 - (v i).1 * (u i).2\n  let pauli := fun (a : Label) =>\n    Matrix.of fun (x y : Fin 2) =>\n      if x.val = (y.val + ZMod.val a.1) % 2 then\n        Complex.I ^ (ZMod.val a.1 * ZMod.val a.2) *\n          (-1 : ℂ) ^ (ZMod.val a.2 * y.val)\n      else 0\n  let tensor := fun {n : ℕ} (M : Fin n → Matrix (Fin 2) (Fin 2) ℂ) =>\n    Matrix.of fun (x y : Fin n → Fin 2) => Finset.prod Finset.univ fun i => M i (x i) (y i)\n  let fixedSpace := fun {n : ℕ} (C : AddSubgroup (Fin n → Label)) (negative : C → Bool) =>\n    {ψ : (Fin n → Fin 2) → ℂ | ∀ c : C,\n      Matrix.mulVec (tensor fun i => pauli ((c : Fin n → Label) i)) ψ =\n        (if negative c then (-1 : ℂ) else 1) • ψ}\n  let locallyUnitary := fun {n : ℕ} (Q R : Set ((Fin n → Fin 2) → ℂ)) =>\n    ∃ (U : Fin n → Matrix.unitaryGroup (Fin 2) ℂ) (σ : Equiv.Perm (Fin n)),\n      let P : Matrix (Fin n → Fin 2) (Fin n → Fin 2) ℂ :=\n        Matrix.of fun x y => if y = x ∘ σ then 1 else 0\n      let V := tensor fun i => (U i : Matrix (Fin 2) (Fin 2) ℂ)\n      Set.image (fun ψ => Matrix.mulVec (V * P) ψ) Q = R\n  let monomiallyEquivalent := fun {n : ℕ} (C D : AddSubgroup (Fin n → Label)) =>\n    ∃ (π : Equiv.Perm (Fin n)) (τ : Fin n → (Label ≃+ Label)),\n      Set.image (fun (u : Fin n → Label) i => τ i (u (π.symm i)))\n        (C : Set (Fin n → Label)) = (D : Set (Fin n → Label))\n  ∃ (n : ℕ) (C D : AddSubgroup (Fin n → Label)) (negativeC : C → Bool) (negativeD : D → Bool),\n    0 < n ∧\n    (∀ c₁ c₂ : C, symplectic (c₁ : Fin n → Label) (c₂ : Fin n → Label) = 0) ∧\n    (∀ d₁ d₂ : D, symplectic (d₁ : Fin n → Label) (d₂ : Fin n → Label) = 0) ∧\n    (∃ ψ ∈ fixedSpace C negativeC, ψ ≠ 0) ∧\n    (∃ ψ ∈ fixedSpace D negativeD, ψ ≠ 0) ∧\n    (∃ f : C ≃+ D, ∀ c : C, weight (f c : Fin n → Label) = weight (c : Fin n → Label)) ∧\n    locallyUnitary (fixedSpace C negativeC) (fixedSpace D negativeD) ∧\n    ¬ monomiallyEquivalent C D\n",
+    "state": "preparing",
+    "target_digest": "bc3d0b979591c2b9d547ae40608e69397ad8852ec138cb319f4f0b7ca9b3a647"
+  },
+  "target_id": "proposition"
+}
