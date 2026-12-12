@@ -24,6 +24,30 @@
           "value": "这道题考察重量等距的两个稳定子码能否属于不同的局域 Clifford 与置换等价类，同时仍由局域酉与置换相联系。"
         }
       },
+      "review": {
+        "boundary_cases": "At length zero the unique label code is monomially equivalent to itself. The positive lengths in the frozen question allow zero label subgroups and coordinates that are identically zero. The eigenspaces for the admitted signs contain nonzero vectors.",
+        "correspondence": {
+          "conclusion": "A witness to the existential requires that every monomial map have an image of the source code different from the destination code.",
+          "correspondence": "The three final conjuncts express the pointwise weight isometry, the image equality for the two code spaces and the absence of a monomial image equality. The monomial witness in the universal alternative may be chosen independently of the weight-preserving bijection.",
+          "definitions": "Sections Two dot One and Two dot Two supply stabilizer labels, the symplectic form, the Hamming weight and the monomial action. Definition Two dot Three gives the weight-preservation condition.",
+          "hypotheses": "Both codes have the same positive qubit length, are internally self-orthogonal and use sign choices with nonzero joint eigenspaces. They are related by a weight-preserving additive bijection and a product unitary with permutation.",
+          "reviewer": "site-review-JzEczh_DZ5oDx-rgFsVujPkgvVm8HHhRgyKRdZS6Eq8",
+          "scope": "The general part of Question Five dot Four quantifies positive qubit lengths and admissible stabilizer dimensions. The two full-support pairs in the preceding sentence and the full-support codespace failure question on page twelve have their own scope.",
+          "source_statement": "Page eleven of the first version asks for existence of a weight-isometric pair that is locally unitarily equivalent and locally Clifford inequivalent, with permutations included by the surrounding definitions."
+        },
+        "dependencies": "The frozen proposition defines its pairing, weight, Pauli tensor actions, sign choices and both equivalence predicates using Mathlib. Its local Clifford interpretation uses the monomial correspondence on page six and the realizability of sign changes by Pauli conjugation.",
+        "domains": "Finite binary additive label codes and complex qubit states indexed by computational basis words. The two classes of equivalence quantify their own coordinate permutations.",
+        "evidence": {
+          "audit_sha256": "0bfdee75922b03dbd806308769866bbf740bd3b3aff16e3d837aca5f974c4bc5",
+          "owner_pull_request": 1,
+          "proposal_sha256": "15e6de77f21dff5d95b48cdcfa37a1a0e427d5bb9d39f748ec95be69485ac2e5"
+        },
+        "nonvacuity": "An existential witness would supply two nonzero whole code spaces and an actual pointwise weight isometry between their label codes.",
+        "preparer": "site-publication-14cabffadf06d27d4a7dcdbc7ce6f8de7829875f",
+        "reviewer": "site-review-JzEczh_DZ5oDx-rgFsVujPkgvVm8HHhRgyKRdZS6Eq8",
+        "source_sha256": "8770b243af3d355defc56892c3ba0fc31b1dde9459127af551c09d4d72395d05",
+        "target_digest": "bc3d0b979591c2b9d547ae40608e69397ad8852ec138cb319f4f0b7ca9b3a647"
+      },
       "source": {
         "authors": [
           "Ali Assem Mahmoud"
@@ -34,7 +58,7 @@
         "revision": "14cabffadf06d27d4a7dcdbc7ce6f8de7829875f",
         "sha256": "8770b243af3d355defc56892c3ba0fc31b1dde9459127af551c09d4d72395d05"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "bc3d0b979591c2b9d547ae40608e69397ad8852ec138cb319f4f0b7ca9b3a647"
     }
   }

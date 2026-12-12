@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Length zero is excluded. Zero label coordinates and all admissible stabilizer dimensions are allowed at positive length.",
+      "clause": "common-positive-qubit-length",
+      "conclusion": "The search is for a pair at some common positive length. All further conditions attach to that same pair.",
+      "definitions": "A binary Pauli label is a pair of residues modulo two and a word is indexed by one finite set of qubit positions.",
+      "dependencies": "The common finite index controls the labels, tensor products, unitary families and permutations.",
+      "hypotheses": "Both label codes are additive subgroups of the same ambient power and the stabilizer signs are chosen on their respective domains.",
+      "nonvacuity": "A positive length supplies an actual qubit system. The fixed-space clauses separately enforce a nonzero code space on each side.",
+      "quantifiers": "One positive integer is existentially quantified and is shared by both codes and all the ambient operators.",
+      "scope_and_credit": "The qubit scope is explicit at the start of Section Five. Mahmoud asks the general question at the end of that section.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The zero word contributes zero and a coordinate that is always zero makes a vanishing contribution.",
+      "clause": "symplectic-self-orthogonality",
+      "conclusion": "All internal pairings vanish in both codes, giving commuting Pauli representatives within each stabilizer.",
+      "definitions": "The pairing sums alternating determinants on binary coordinate pairs. The trace from the binary field to itself is the identity.",
+      "dependencies": "The pairing in lines seven and eight uses the alphabet of line four and represents the form in Section Two dot One.",
+      "hypotheses": "Both codes satisfy internal orthogonality. Each uses the same ambient binary symplectic pairing.",
+      "nonvacuity": "Internal orthogonality is compatible with valid stabilizers. The separate joint-eigenvector clauses test the actual choice of signs.",
+      "quantifiers": "Each orthogonality assertion ranges over every ordered pair of elements of its own additive code.",
+      "scope_and_credit": "Mahmoud describes the additive self-orthogonal code model on page five. This clause carries it over to qubits.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The nonzero vector forces the identity label to have positive sign. The zero vector by itself supplies no eligible joint eigenspace.",
+      "clause": "signed-pauli-and-fixed-spaces",
+      "conclusion": "An eigenvalue equal to the assigned sign gives eigenvalue one after the sign multiplies the operator. This identifies the spaces in the question.",
+      "definitions": "The label components specify the shift and clock powers and their zero or one representatives specify the imaginary phase exponent. A Boolean specifies the sign of each tensor Pauli word.",
+      "dependencies": "The tensor and sign-dependent eigenvalue conditions are defined in lines nine through twenty and used again by the equivalence clause.",
+      "hypotheses": "Internal orthogonality makes the tensor Pauli words commute. Their signed words fix a common nonzero vector, so their products have the prescribed signs at the sum labels and negative identity is excluded.",
+      "nonvacuity": "Each fixed space explicitly contains a vector other than zero, preventing equivalence from being witnessed by the two zero spaces.",
+      "quantifiers": "The sign choice ranges over each entire code, and there is a nonzero joint eigenvector for each side.",
+      "scope_and_credit": "Page five gives the phase lift up to signs. The frozen matrix formula makes a concrete choice of Pauli representatives.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The zero word is sent to zero by additivity. Idle coordinates contribute zero to both cardinalities when present.",
+      "clause": "pointwise-hamming-isometry",
+      "conclusion": "Every codeword and its image have equal Hamming weight, so the pair satisfies the weight-isometric premise.",
+      "definitions": "Hamming weight is the number of nonzero label coordinates, represented in Lean by a filtered finite cardinality.",
+      "dependencies": "The weight function is defined in lines five and six and uses the binary alphabet of line four.",
+      "hypotheses": "The isometry is an additive equivalence between the same two self-orthogonal codes used to construct the code spaces.",
+      "nonvacuity": "A finite additive equivalence supplies a particular correspondence of words, and the equality is tested across its domain.",
+      "quantifiers": "There exists an additive bijection, and weight preservation is checked for every word of its source.",
+      "scope_and_credit": "Definition Two dot Three gives the pointwise weight condition. The original question uses existence of such an isometry for the pair.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The identity is an allowed permutation. Inverses give the same equivalence in the opposite direction.",
+      "clause": "whole-codespace-local-unitary-equivalence",
+      "conclusion": "The image under the tensor product composed with the permutation is equal to the whole destination code space.",
+      "definitions": "The permutation matrix acts by reindexing basis words and the unitary factor is the tensor over all qubit positions.",
+      "dependencies": "The image uses the tensor definition and the fixed spaces. The existential claim applies the predicate in line thirty-eight.",
+      "hypotheses": "The input and output are the two nonzero simultaneous eigenspaces formed with the chosen signs.",
+      "nonvacuity": "The code spaces are nonzero, and the product of the unitary tensor and permutation acts invertibly on the ambient space.",
+      "quantifiers": "A family of single-qubit unitaries and one permutation are existentially quantified for the given pair of code spaces.",
+      "scope_and_credit": "Question Five dot Four states the product-unitary and qubit-permutation convention before posing the general question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The group includes identity coordinate maps and the identity permutation. Zero label positions are preserved by each coordinate automorphism.",
+      "clause": "no-monomial-map-onto-destination",
+      "conclusion": "Line thirty-nine rules out every map whose image set is the destination code, giving local Clifford inequivalence up to permutation.",
+      "definitions": "Over the binary field all invertible two-dimensional linear maps are symplectic and are also exactly the additive label automorphisms.",
+      "dependencies": "The equality compares image sets under the coordinate action. Section Two dot Two gives the label action of local Cliffords. Two valid lifts of a given label code differ by a sign character, which extends to the ambient group and is realized by conjugation by a Pauli word.",
+      "hypotheses": "The candidate monomial maps act on the shared ambient power and can be chosen independently of the additive bijection certifying weight preservation.",
+      "nonvacuity": "Inequivalence excludes monomial maps even though the isometry conjunct already guarantees a particular additive bijection between the codes.",
+      "quantifiers": "The target negates existence of a coordinate permutation and a family of coordinate automorphisms taking the entire source code onto the destination.",
+      "scope_and_credit": "Definition Two dot One supplies the monomial action. Mahmoud poses the pairwise question and cites Pllaha for the local Clifford correspondence.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At length zero the identity is a monomial witness for the sole label code. At admissible positive lengths the separate first question fixes two examples, while the general question allows every admissible pair.",
+      "clause": "existential-direction-and-universal-alternative",
+      "conclusion": "The frozen existential proposition is the negation of the universal alternative in the source. A proof of the existential gives a counterexample to that alternative.",
+      "definitions": "A monomial witness for the universal alternative means existence of a map carrying the source label code onto the destination.",
+      "dependencies": "The correspondence uses the logical negation of an implication together with the three separate predicates in lines thirty-seven through thirty-nine.",
+      "hypotheses": "The antecedent uses pairwise weight isometry and code-space equivalence under a unitary tensor with a permutation.",
+      "nonvacuity": "The shared length and the two nonzero fixed-space checks ensure that a witness would be a genuine stabilizer-code pair.",
+      "quantifiers": "The target existentially binds a pair and a weight isometry, requires some product unitary with a permutation, and rules out every monomial witness. The corrected universal sentence chooses its monomial witness independently of the isometry in the antecedent.",
+      "scope_and_credit": "The scope is the general question beginning on page eleven. The fixed Trureturing declaration answers the first part about the designated pairs.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "15e6de77f21dff5d95b48cdcfa37a1a0e427d5bb9d39f748ec95be69485ac2e5",
+  "repository": "lean4human/L4H-20261211-223400-CC4F-MahmoudLocalUnitaryEquivalenceOfWeightIsometricStabilizerCodes",
+  "reviewer_operation": "site-review-JzEczh_DZ5oDx-rgFsVujPkgvVm8HHhRgyKRdZS6Eq8",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The last two sentences of Question Five dot Four on page eleven give the product-unitary and permutation convention and pose the general question in existential and universal forms. The opening of Section Five fixes the binary alphabet. The seven clauses account for a common positive length, internal self-orthogonality, valid signed Pauli lifts and nonzero eigenspaces, the pointwise additive weight isometry, equality of the entire codespace image under a local unitary and permutation, and exclusion of all monomial image equalities. The corrected manuscript makes the universal alternative explicit by allowing the monomial map to be chosen independently of the weight isometry.",
+  "source_digest": "8770b243af3d355defc56892c3ba0fc31b1dde9459127af551c09d4d72395d05",
+  "target_id": "proposition"
+}
